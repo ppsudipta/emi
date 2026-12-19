@@ -198,3 +198,6 @@ Senior Laravel Developer | Technical Round Assignment
 Exact integer-cent allocation with remainder preservation, bounded schedules, payment count validation and parameterized insertion, serialized publishing and atomic table replacement. Unit tests cover exact totals and invalid inputs. The legacy dynamic-table workflow remains a MySQL-specific compatibility constraint; before financial production deployment, migrate to normalized versioned schedules, enforce administrator authorization, validate dates and undertake independent financial/security review.
 
 [Release operations](docs/release-operations.md) · [CI quality gate](.github/workflows/validate.yml)
+
+## Access control
+Loan access and processing require an explicitly provisioned EMI administrator. Public registration does not grant this privilege. Existing installations must run the migration and provision approved admin accounts separately. For isolated local fixtures only, set a unique `EMI_FIXTURE_PASSWORD` (at least 12 characters) before seeding; fixture seeding is blocked outside local/testing environments. Old example credentials must not be used.

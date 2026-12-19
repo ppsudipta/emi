@@ -32,6 +32,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\Gate::define('manage-emi', fn(\App\Models\User $user): bool => (bool) $user->is_emi_admin);
     }
 }
