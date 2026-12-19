@@ -16,9 +16,11 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                        <!-- Loan Details Nav Link -->
+                    @can('manage-emi')
                     <x-nav-link :href="route('loan-details')" :active="request()->routeIs('loan-details')">
                         {{ __('Loan Details') }}
                     </x-nav-link>
+                    @endcan
                 </div>
             </div>
 

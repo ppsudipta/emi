@@ -18,9 +18,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/loan-details', [AdminController::class, 'index'])->name('loan-details');
-    Route::get('process', [AdminController::class, 'create'])->name('process.page');
-    Route::post('/process', [AdminController::class, 'processData'])->name('process.do');
+    Route::get('/loan-details', [AdminController::class, 'index'])->middleware('can:manage-emi')->name('loan-details');
+    Route::get('process', [AdminController::class, 'create'])->middleware('can:manage-emi')->name('process.page');
+    Route::post('/process', [AdminController::class, 'processData'])->middleware('can:manage-emi')->name('process.do');
    
 });
 
